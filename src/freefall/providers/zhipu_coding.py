@@ -25,10 +25,12 @@ class ZhipuCodingProvider(ZhipuProvider):
         name = self.model.lower().rsplit("/", 1)[-1]
         if name.startswith("glm-5.3-flash"):
             # GLM-5.3-Flash always thinks and counts thinking tokens toward
-            # max_tokens; leave room for the command line after the thinking.
+            # max_tokens; keep thinking shallow and leave room for the command
+            # line after it, or the reply can come back with no text at all.
             p["temperature"] = 1
             p["top_p"] = 0.95
-            p["max_tokens"] = max(max_tokens, 2048)
+            p["reasoning_effort"] = "low"
+            p["max_tokens"] = max(max_tokens, 8192)
         return p
 
 

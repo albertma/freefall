@@ -201,7 +201,7 @@ def test_deepseek_stream(mock, monkeypatch):
             "ZHIPU_CODING_API_KEY",
             "https://open.bigmodel.cn/api/coding/paas/v4/chat/completions",
             "glm-5.3-flash",
-            {"temperature": 1, "top_p": 0.95},
+            {"temperature": 1, "top_p": 0.95, "reasoning_effort": "low"},
         ),
         (
             "minimax-plan:MiniMax-M3.1-Flash",
@@ -234,7 +234,7 @@ def test_chinese_provider_stream(mock, monkeypatch, spec, env, url, model, extra
         assert body["max_tokens"] >= 2048
     if spec.startswith("zhipu-coding:"):
         assert "thinking" not in body  # GLM-5.3-Flash only supports thinking enabled
-        assert body["max_tokens"] >= 2048
+        assert body["max_tokens"] >= 8192
     assert body["messages"][-1]["content"][0]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     assert (p.timing.input_tokens, p.timing.output_tokens) == (5, 3)
 
